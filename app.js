@@ -2,6 +2,7 @@
 const $ = (s, el) => (el || document).querySelector(s);
 const app = $("#app");
 const state = { q: "", cat: "all", platform: "all", sort: "featured", downloads: {}, total: null };
+const VISIBLE = window.PROGRAMS.filter((p) => !p.hidden);
 
 const esc = (s) => String(s == null ? "" : s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -48,7 +49,7 @@ function cardHTML(p) {
 }
 
 function filtered() {
-  let list = window.PROGRAMS.filter((p) =>
+  let list = VISIBLE.filter((p) =>
     (state.cat === "all" || p.cat === state.cat) &&
     (state.platform === "all" || p.platforms.includes(state.platform)) &&
     (!state.q || (p.name + " " + p.desc + " " + catName(p.cat)).includes(state.q)));
@@ -58,15 +59,14 @@ function filtered() {
 }
 
 function homeHTML() {
-  const published = window.PROGRAMS.filter((p) => p.download).length;
-  const total = state.total != null ? state.total
-    : window.PROGRAMS.reduce((s, p) => s + (p.fallbackDownloads || 0), 0);
+  const published = VISIBLE.filter((p) => p.download).length;
+  const total = VISIBLE.reduce((s, p) => s + (downloadsOf(p) || 0), 0);
   return `
   <section class="hero">
     <h1>برامج <span class="gold">جلال</span></h1>
-    <p>برامج عربية للأندرويد والويندوز والويب: مصحف ومواقيت صلاة وتعليم أطفال ومبيعات وأدوات يومية، كلها في مكان واحد مع التفاصيل وروابط التحميل.</p>
+    <p>خمسة برامج عربية مختارة: المصحف الشريف مع اختبار الحفظ، مواقيت الصلاة، صلاتي للأطفال، صانع الشهادات، وحروفنا العربية للأطفال — كلها في مكان واحد مع التفاصيل وروابط التحميل.</p>
     <div class="hero-stats">
-      <div class="stat"><b>${fmt(window.PROGRAMS.length)}</b><span>برنامجًا وعملًا</span></div>
+      <div class="stat"><b>${fmt(VISIBLE.length)}</b><span>برامج منشورة</span></div>
       <div class="stat"><b id="totalDownloads">${fmt(total)}</b><span>مرة تحميل من GitHub</span></div>
       <div class="stat"><b>${fmt(published)}</b><span>برامج منشورة للتحميل</span></div>
     </div>
@@ -76,9 +76,9 @@ function homeHTML() {
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       <input id="searchInput" type="search" placeholder="ابحث عن برنامج…" value="${esc(state.q)}" aria-label="بحث">
     </div>
-    <div class="chips" id="catChips">${window.CATEGORIES.map((c) =>
+    <div class="chips" id="catChips">${window.CATEGORIES.filter((c) => c.id === "all" || VISIBLE.some((p) => p.cat === c.id)).map((c) =>
       `<button type="button" class="chip${state.cat === c.id ? " active" : ""}" data-cat="${c.id}">${c.name}</button>`).join("")}</div>
-    <div class="chips platforms" id="platformChips">${window.PLATFORMS.map((c) =>
+    <div class="chips platforms" id="platformChips">${window.PLATFORMS.filter((c) => c.id === "all" || VISIBLE.some((p) => p.platforms.includes(c.id))).map((c) =>
       `<button type="button" class="chip${state.platform === c.id ? " active" : ""}" data-platform="${c.id}">${c.name}</button>`).join("")}</div>
   </section>
   <div class="sort-row">
@@ -98,7 +98,7 @@ function renderGrid() {
   const list = filtered();
   $("#grid").innerHTML = list.length ? list.map(cardHTML).join("")
     : `<div class="empty">لا يوجد برنامج يطابق بحثك.<br>جرّب كلمة أخرى أو اختر «الكل».</div>`;
-  $("#resultCount").textContent = `يظهر ${fmt(list.length)} من ${fmt(window.PROGRAMS.length)}`;
+  $("#resultCount").textContent = `يظهر ${fmt(list.length)} من ${fmt(VISIBLE.length)}`;
 }
 
 function renderHome() {
@@ -151,7 +151,7 @@ function detailHTML(p) {
     ["حالة النشر", p.download ? "منشور للتحميل العام" : p.site ? "متاح على الويب" : "غير منشور للتحميل العام بعد"]
   ].filter(Boolean).map(([k, v]) =>
     `<div class="info-cell"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
-  const related = window.PROGRAMS.filter((x) => x.cat === p.cat && x.id !== p.id).slice(0, 3);
+  const related = VISIBLE.filter((x) => x.cat === p.cat && x.id !== p.id).slice(0, 3);
   return `<div class="detail">
     <button type="button" class="back-btn" id="backBtn">→ رجوع إلى كل البرامج</button>
     <div class="detail-head">${icon}<div><h1>${esc(p.name)}</h1><p class="desc">${esc(p.desc)}</p>
@@ -204,7 +204,7 @@ function renderDetail(p) {
 function route() {
   const m = location.hash.match(/^#\/app\/([\w-]+)/);
   if (m) {
-    const p = window.PROGRAMS.find((x) => x.id === m[1]);
+    const p = VISIBLE.find((x) => x.id === m[1]);
     if (p) { renderDetail(p); return; }
   }
   const keepY = window.scrollY;

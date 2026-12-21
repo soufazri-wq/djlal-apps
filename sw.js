@@ -1,6 +1,6 @@
 // خدمة عاملة بسيطة: تحديث من الشبكة أولًا للصفحات والبيانات،
 // ونسخة محفوظة احتياطية عند غياب الإنترنت. ارفع رقم النسخة عند كل نشر كبير.
-const CACHE = "djlal-apps-v1";
+const CACHE = "djlal-apps-v2";
 const CORE = ["./", "index.html", "styles.css", "app.js", "data.js",
   "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 

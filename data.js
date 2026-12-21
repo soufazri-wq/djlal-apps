@@ -1,6 +1,8 @@
 // بيانات برامج جلال — ملف واحد سهل التحديث.
 // لإضافة برنامج: انسخ أي عنصر وغيّر قيمه، وضع أيقونته في images/.
 // status: "published" تحميل عام | "web" موقع/صفحة | "unpublished" غير منشور للتحميل العام بعد
+// hidden:true يعني البرنامج محفوظ هنا ولا يظهر في الموقع — جلال اختار نشر خمسة فقط:
+// المصحف + الحفظ، مواقيت الصلاة، صلاتي، صانع الشهادات، حروفنا العربية للأطفال.
 window.STATS_URL = "https://raw.githubusercontent.com/soufazri-wq/github-stats-feed/main/stats.json";
 window.PROGRAMS = [
 {
@@ -18,7 +20,7 @@ window.PROGRAMS = [
   repo:"https://github.com/soufazri-wq/mushaf-hifz"
 },
 {
-  id:"mushaf-warsh", name:"المصحف الشريف — رواية ورش", cat:"islamic", platforms:["android"],
+  id:"mushaf-warsh", hidden:true, name:"المصحف الشريف — رواية ورش", cat:"islamic", platforms:["android"],
   version:"1.1.8", size:"نحو 69 ميغابايت", status:"published", statsSlug:"mushaf-warsh-android", fallbackDownloads:81,
   icon:"images/icon-mushaf.png", accent:"#0e7a5f", badge:"ورش",
   desc:"المصحف الشريف كاملًا برواية ورش عن نافع بخطوط صفحات المصحف الأصلية.",
@@ -30,7 +32,7 @@ window.PROGRAMS = [
   repo:"https://github.com/soufazri-wq/mushaf-warsh-android"
 },
 {
-  id:"mushaf-hafs", name:"المصحف الشريف — رواية حفص", cat:"islamic", platforms:["android"],
+  id:"mushaf-hafs", hidden:true, name:"المصحف الشريف — رواية حفص", cat:"islamic", platforms:["android"],
   version:"1.1.2", size:"نحو 71 ميغابايت", status:"published", statsSlug:"mushaf-android", fallbackDownloads:96,
   icon:"images/icon-mushaf.png", accent:"#0e7a5f", badge:"حفص",
   desc:"المصحف الشريف كاملًا برواية حفص عن عاصم بخطوط صفحات المصحف الأصلية.",
@@ -67,7 +69,7 @@ window.PROGRAMS = [
   repo:"https://github.com/soufazri-wq/salati-kids"
 },
 {
-  id:"recorder", name:"مسجّلي — تسجيل القرآن", cat:"islamic", platforms:["android"],
+  id:"recorder", hidden:true, name:"مسجّلي — تسجيل القرآن", cat:"islamic", platforms:["android"],
   version:"2.0", size:"نحو 0.5 ميغابايت", status:"unpublished", icon:"images/icon-recorder.png", accent:"#5b4a8a",
   desc:"مسجّل صوت لتلاوة القرآن بموجة حية وتنقية ضوضاء وصدى مسجد بدرجات.",
   long:"برنامج تسجيلات صوتية صُنع لتسجيل تلاوة القرآن الكريم: موجة حية ومؤقّت بأعشار الثانية وعدّاد ديسيبل ينبّه عند اقتراب التشويش، وتنقية ضوضاء تحافظ على صوت التلاوة، ومعادل وضاغط ومحدّد ذروة وصدى مسجد بدرجات، وإعدادات جاهزة (تلاوة هادئة، تلاوة مسجد، دون مؤثرات)، وقص بداية التسجيل ونهايته، وحفظ WAV معالجة وأصلية وM4A اختيارية.",
@@ -89,7 +91,7 @@ window.PROGRAMS = [
   repo:"https://github.com/soufazri-wq/certificate-maker"
 },
 {
-  id:"student-ages", name:"حاسب أعمار التلاميذ", cat:"education", platforms:["web","windows"],
+  id:"student-ages", hidden:true, name:"حاسب أعمار التلاميذ", cat:"education", platforms:["web","windows"],
   version:"", size:"", status:"unpublished", icon:"", glyph:"أعمار", accent:"#1f6f8b",
   desc:"يحسب أعمار التلاميذ من قائمة Excel ويعبّئ نموذج التوزيع حسب الجنس والسن والمستوى.",
   long:"أداة عربية تعمل دون إنترنت: تستورد قائمة التلاميذ من ملف Excel فتكشف صف العناوين تلقائيًا، وتحسب العمر الدقيق في تاريخ مرجعي قابل للتعديل (افتراضيه 30 أكتوبر) أو بسنة الميلاد فقط، ثم تولّد نموذج توزيع التلاميذ حسب الجنس والسن لكل مستوى وشعبة بتنسيقه الأصلي، مع صفحة ملاحظات لمن لم تُحدد هندستهم في شعبة تقني رياضي.",
@@ -109,7 +111,7 @@ window.PROGRAMS = [
   site:"https://www.facebook.com/azrisouf/", siteLabel:"زيارة الصفحة"
 },
 {
-  id:"sales", name:"برنامج المبيعات الاحترافي", cat:"business", platforms:["web","android","windows"],
+  id:"sales", hidden:true, name:"برنامج المبيعات الاحترافي", cat:"business", platforms:["web","android","windows"],
   version:"3.5 للهاتف", size:"", status:"web", icon:"images/icon-sales.png",
   gallery:["images/shot-sales-1.jpg","images/shot-sales-2.jpg","images/shot-sales-3.jpg"], accent:"#1d4ed8",
   desc:"مبيعات ومخزون وفواتير وزبائن وديون وتقارير، موقعًا متزامنًا وبرنامج هاتف مستقلًا.",
@@ -121,7 +123,7 @@ window.PROGRAMS = [
   repo:"https://github.com/soufazri-wq/sales-djlal"
 },
 {
-  id:"duyouni", name:"ديوني — إدارة الديون", cat:"business", platforms:["android"],
+  id:"duyouni", hidden:true, name:"ديوني — إدارة الديون", cat:"business", platforms:["android"],
   version:"3.3", size:"نحو 0.5 ميغابايت", status:"unpublished", icon:"images/icon-duyouni.png", accent:"#7c3aed",
   desc:"تتبّع ما لك وما عليك من ديون مع الدفعات والمواعيد والتقارير وقفل سري.",
   long:"تطبيق عربي لإدارة الديون بثيم داكن عصري وخط Amiri: سجّل ما لك عند الناس وما عليك لهم، والدفعات الجزئية، ومواعيد الاستحقاق، والأشخاص، والتقارير، مع نسخة احتياطية وقفل سري لحماية بياناتك.",
@@ -130,7 +132,7 @@ window.PROGRAMS = [
   requirements:"أندرويد — صدّر نسخة احتياطية قبل استبدال النسخة."
 },
 {
-  id:"azrisouf", name:"AZRISOUF — منظّم ومشغّل روابط M3U", cat:"tools", platforms:["android","windows"],
+  id:"azrisouf", hidden:true, name:"AZRISOUF — منظّم ومشغّل روابط M3U", cat:"tools", platforms:["android","windows"],
   version:"5.0", size:"نحو 4.6 ميغابايت لأندرويد", status:"unpublished", icon:"images/icon-azrisouf.png", accent:"#0f766e",
   desc:"ينظّم قنوات اشتراكك القانوني من ملفات M3U ويشغّلها، مع صيّاد قنوات شغالة.",
   long:"برنامج عربي لفتح ملفات M3U وتنظيم قنوات اشتراكك القانوني وتشغيلها: يفتح أفقيًا دائمًا بقائمة قنوات على الجنب ومشغّل صغير بجانبها، والضغط على قناة يشغّلها صغيرة والضغط على الفيديو يكبّره لملء الشاشة دون إيقاف أو إعادة تحميل، مع خيارات حجم فيديو محفوظة. وفيه «صيّاد القنوات الشغالة» الذي يفحص قنوات قائمتك فحصًا عميقًا ويصنّفها ممتازة أو ضعيفة أو صوت فقط أو مجمّدة أو ميتة مع السرعة والجودة، وتصدير الشغالة فقط وحذف الميتة. له نسخة ويندوز بزر جودة قصوى بمحرك mpv.",
@@ -139,7 +141,7 @@ window.PROGRAMS = [
   requirements:"أندرويد أو ويندوز — القنوات من اشتراكك القانوني أنت."
 },
 {
-  id:"video-downloader", name:"منزّل الفيديو", cat:"tools", platforms:["android"],
+  id:"video-downloader", hidden:true, name:"منزّل الفيديو", cat:"tools", platforms:["android"],
   version:"1.1", size:"نحو 0.4 ميغابايت", status:"unpublished", icon:"images/icon-downloader.png", accent:"#b91c1c",
   desc:"تنزيل الفيديوهات بلصق الرابط أو من متصفح داخلي بزر تنزيل يفحص الصفحة.",
   long:"برنامج تنزيل فيديو بثيم داكن وخط Amiri: الصق رابط الفيديو، أو تصفّح من المتصفح الداخلي واضغط زر التنزيل ليفحص الصفحة عن روابط فيديو، ويستقبل روابط المشاركة من البرامج الأخرى، وفيه شاشة «تنزيلاتي». المواقع المحمية قد لا يُكتشف فيها رابط، وبث m3u8 لا يُدمج في ملف واحد.",
@@ -148,7 +150,7 @@ window.PROGRAMS = [
   requirements:"أندرويد."
 },
 {
-  id:"widgets", name:"واجهاتي — واجهات شاشة الهاتف", cat:"tools", platforms:["android"],
+  id:"widgets", hidden:true, name:"واجهاتي — واجهات شاشة الهاتف", cat:"tools", platforms:["android"],
   version:"1.8", size:"نحو 0.4 ميغابايت", status:"unpublished", icon:"images/icon-widgets.png", accent:"#334155",
   desc:"واجهات ساعة وتاريخ وطقس وبطارية ومنبه بخلفية زجاجية داكنة، وبطاقة لشاشة القفل.",
   long:"برنامج عربي يصنع واجهات لشاشة الهاتف: ساعة كبيرة بالثواني المتحركة وتاريخ وحبات طقس وبطارية ومنبه بخلفية زجاجية داكنة. وفيه بطاقة إشعار ثابتة لشاشة القفل فيها الساعة بالثواني والتاريخ العربي ونسبة البطارية، وعند توسيعها يظهر الطقس والمنبه، مع قسم داخل البرنامج للمعاينة والتشغيل والإيقاف.",
@@ -157,7 +159,7 @@ window.PROGRAMS = [
   requirements:"أندرويد — ظهور بطاقة القفل يعتمد على سماحك لإشعارات البرنامج على القفل."
 },
 {
-  id:"calculator", name:"آلتي الحاسبة", cat:"tools", platforms:["android"],
+  id:"calculator", hidden:true, name:"آلتي الحاسبة", cat:"tools", platforms:["android"],
   version:"1.4", size:"نحو 0.5 ميغابايت", status:"unpublished", icon:"images/icon-calculator.png", accent:"#a16207",
   desc:"آلة حاسبة جميلة بأزرار دائرية كبيرة وحساب فوري ووضع علمي أفقي.",
   long:"آلة حاسبة أندرويد مستقلة بثيم داكن: حساب فوري أثناء الكتابة، ونسبة مئوية وأقواس، ووضع أفقي علمي عند قلب الهاتف، وأزرار دائرية كاملة كبيرة منفصلة بتباعد واضح وأرقام كبيرة داخل الأزرار، وأزرار العمليات صفراء بنص داكن، وأيقونة تُعرف من النظر.",
@@ -166,7 +168,7 @@ window.PROGRAMS = [
   requirements:"أندرويد."
 },
 {
-  id:"browser", name:"متصفحي", cat:"tools", platforms:["android"],
+  id:"browser", hidden:true, name:"متصفحي", cat:"tools", platforms:["android"],
   version:"1.5", size:"نحو 0.2 ميغابايت", status:"unpublished", icon:"images/icon-browser.png", accent:"#2563eb",
   desc:"متصفح هاتف خفيف بشكل كروم: تبويبات ومفضلة وحاجب إعلانات وزر تنزيل فيديو.",
   long:"متصفح أندرويد خفيف بشكل كروم: شريط عنوان وبحث علوي وتبويبات وصفحة رئيسية باختصارات، ونجمة مفضلة بجانب الموقع، وسجل وتنزيلات وتصفح خفي ووضع حاسوب ووضع ليلي وبحث داخل الصفحة، وحاجب إعلانات وتتبع أساسي، وزر تنزيل يضيء عند اكتشاف ملف فيديو مباشر في الصفحة، وحفظ جلسة يسترجع صفحتك بعد الخروج لجلب رمز دخول والعودة، وتنزيل جميع الملفات بما فيها APK مع زر تثبيت. دون إعلانات ودون مزامنة جوجل أو إضافات.",
@@ -175,7 +177,7 @@ window.PROGRAMS = [
   requirements:"أندرويد — دخول جوجل داخل المتصفحات الداخلية قد تحظره جوجل أحيانًا، وإعلانات يوتيوب داخل الفيديو غالبًا تبقى."
 },
 {
-  id:"muse-djlal", name:"Muse جلال", cat:"tools", platforms:["android"],
+  id:"muse-djlal", hidden:true, name:"Muse جلال", cat:"tools", platforms:["android"],
   version:"1.2", size:"نحو 0.1 ميغابايت", status:"unpublished", icon:"images/icon-muse.png", accent:"#6d28d9",
   desc:"برنامج شخصي يفتح Muse بملء الشاشة مع حفظ الجلسة وتنزيل الملفات ورفعها.",
   long:"برنامج أندرويد شخصي صنعه جلال لنفسه يفتح موقع muse.ai بملء الشاشة دون شريط عنوان وبشريط سفلي رفيع: روابط الدخول تبقى داخله والروابط الخارجية تفتح في المتصفح، وحفظ جلسة وصفحة عند الخروج لجلب رمز والعودة، وتنزيل جميع الملفات بما فيها APK مع زر تثبيت، ورفع ملفات وكاميرا وميكروفون عند طلب الصفحة، واستقبال مشاركة نص. ليس برنامجًا رسميًا من Muse ولا تصله إشعارات خوادمها.",
@@ -184,7 +186,7 @@ window.PROGRAMS = [
   requirements:"أندرويد — برنامج شخصي غير رسمي، ودخول جوجل قد يُحظر داخل المتصفحات الداخلية."
 },
 {
-  id:"github-stats", name:"إحصائيات برامجي", cat:"tools", platforms:["android"],
+  id:"github-stats", hidden:true, name:"إحصائيات برامجي", cat:"tools", platforms:["android"],
   version:"1.1", size:"نحو 0.5 ميغابايت", status:"unpublished", icon:"images/icon-stats.png", accent:"#0f766e",
   desc:"يتابع مرات تحميل برامج جلال على GitHub ويحسب الزيادة بين تاريخين.",
   long:"برنامج صغير يعرض مجموع تحميلات برامج جلال المنشورة على GitHub وبطاقة لكل برنامج فيها آخر نسخة والزيادة منذ التحديث السابق واليوم وتفصيل النسخ، ويحدّث تلقائيًا كل 5 دقائق أثناء فتحه مع عدّاد وتحديث يدوي ومشاركة تقرير وإضافة مستودع عام آخر، ويحفظ لقطة عند كل تحديث ناجح لحساب الفرق بين تاريخين. الأعداد مرات تحميل لا عدد أشخاص.",
@@ -193,7 +195,7 @@ window.PROGRAMS = [
   requirements:"أندرويد — يحتاج إنترنت، وإذنه الوحيد الإنترنت."
 },
 {
-  id:"ai-platform", name:"منصة جلال للذكاء الاصطناعي", cat:"tools", platforms:["web"],
+  id:"ai-platform", hidden:true, name:"منصة جلال للذكاء الاصطناعي", cat:"tools", platforms:["web"],
   version:"نموذج تجريبي", size:"", status:"unpublished", icon:"", glyph:"ذكاء", accent:"#0e7490",
   desc:"نموذج شخصي لمنصة مساعد ذكاء اصطناعي عربية بمحادثات وذاكرة ومحركات مجانية متبدلة.",
   long:"نموذج تجريبي شخصي لجلال وحده لا منصة للناس: منصة عربية داكنة بمحادثات وذاكرة محفوظة وملفات وصور وصوت ونطق، ووضع تجريبي يعمل دون مفتاح، وربط ذكاء حقيقي بسلسلة خمسة محركات مجانية تتبدّل تلقائيًا عند نفاد حد محرك (Gemini ثم Groq ثم GitHub Models ثم OpenRouter ثم خدمة مخصصة) مع اسم المحرك المجيب تحت كل رد، ووضع مبرمج يكتب برنامج HTML كاملًا مع زر تنزيله كملف.",
@@ -202,7 +204,7 @@ window.PROGRAMS = [
   requirements:"متصفح — الربط الحقيقي بمفاتيح مجانية يجلبها صاحبها بنفسه."
 },
 {
-  id:"sim2", name:"شبكة SIM 2", cat:"tools", platforms:["android"],
+  id:"sim2", hidden:true, name:"شبكة SIM 2", cat:"tools", platforms:["android"],
   version:"1.1", size:"نحو 0.4 ميغابايت", status:"unpublished", icon:"images/icon-sim2.png", accent:"#15803d",
   desc:"أيقونة وويدجت يفتحان إعدادات الشريحة الثانية مباشرة لاختيار 2G أو 3G أو 4G.",
   long:"برنامج صغير بأيقونة وويدجت 1×1 يفتحان صفحة إعدادات الشريحة الثانية SIM 2 لاختيار نوع شبكتها المفضلة 2G/3G/4G دون المرور بإعدادات الهاتف كلها. أول فتح يعرض شرحًا عربيًا وزر تثبيت الويدجت، وبعدها الضغط على الأيقونة يفتح الإعدادات مباشرة. دون أي صلاحية ودون إنترنت ودون إعلانات.",

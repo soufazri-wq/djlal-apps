@@ -1,6 +1,6 @@
 // خدمة عاملة بسيطة: تحديث من الشبكة أولًا للصفحات والبيانات،
 // ونسخة محفوظة احتياطية عند غياب الإنترنت. ارفع رقم النسخة عند كل نشر كبير.
-const CACHE = "djlal-apps-v2";
+const CACHE = "djlal-apps-v3";
 const CORE = ["./", "index.html", "styles.css", "app.js", "data.js",
   "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
@@ -20,7 +20,7 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: "no-cache" })
       .then((res) => {
         if (res.ok) {
           const copy = res.clone();

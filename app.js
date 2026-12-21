@@ -63,6 +63,7 @@ function homeHTML() {
   const total = VISIBLE.reduce((s, p) => s + (downloadsOf(p) || 0), 0);
   return `
   <section class="hero">
+    <img class="hero-logo" src="icons/icon-512.png" alt="شعار عزري سفيان" width="132" height="132">
     <h1>موقع <span class="gold">عزري سفيان</span></h1>
     <p>خمسة برامج عربية مختارة: المصحف الشريف مع اختبار الحفظ، مواقيت الصلاة، صلاتي للأطفال، صانع الشهادات، وحروفنا العربية للأطفال — كلها في مكان واحد مع التفاصيل وروابط التحميل.</p>
     <div class="hero-stats">

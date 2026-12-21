@@ -63,7 +63,7 @@ function homeHTML() {
   const total = VISIBLE.reduce((s, p) => s + (downloadsOf(p) || 0), 0);
   return `
   <section class="hero">
-    <h1>برامج <span class="gold">جلال</span></h1>
+    <h1>موقع <span class="gold">عزري سفيان</span></h1>
     <p>خمسة برامج عربية مختارة: المصحف الشريف مع اختبار الحفظ، مواقيت الصلاة، صلاتي للأطفال، صانع الشهادات، وحروفنا العربية للأطفال — كلها في مكان واحد مع التفاصيل وروابط التحميل.</p>
     <div class="hero-stats">
       <div class="stat"><b>${fmt(VISIBLE.length)}</b><span>برامج منشورة</span></div>
@@ -102,7 +102,7 @@ function renderGrid() {
 }
 
 function renderHome() {
-  document.title = "برامج جلال — جميع برامجه في مكان واحد";
+  document.title = "موقع عزري سفيان — برامجه في مكان واحد";
   app.innerHTML = homeHTML();
   renderGrid();
   $("#searchInput").addEventListener("input", (e) => { state.q = e.target.value.trim(); renderGrid(); });
@@ -177,7 +177,7 @@ function toast(msg) {
 }
 
 function renderDetail(p) {
-  document.title = `${p.name} — برامج جلال`;
+  document.title = `${p.name} — موقع عزري سفيان`;
   app.innerHTML = detailHTML(p);
   window.scrollTo({ top: 0 });
   $("#backBtn").addEventListener("click", () => {
@@ -192,7 +192,7 @@ function renderDetail(p) {
   $("#shareBtn").addEventListener("click", async () => {
     const url = location.href;
     try {
-      if (navigator.share) { await navigator.share({ title: p.name + " — برامج جلال", text: p.desc, url }); return; }
+      if (navigator.share) { await navigator.share({ title: p.name + " — موقع عزري سفيان", text: p.desc, url }); return; }
       throw 0;
     } catch (e) {
       try { await navigator.clipboard.writeText(url); toast("نُسخ رابط البرنامج، الصقه أين تريد"); }

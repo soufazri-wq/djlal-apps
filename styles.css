@@ -69,6 +69,7 @@ main{max-width:1220px;margin:0 auto;padding:0 clamp(14px,4vw,40px) 56px}
 .card:hover{transform:translateY(-4px);border-color:rgba(212,175,55,.55)}
 .card-media{position:relative;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .card-media.hero-img>img:not(.mini-icon){width:100%;height:100%;object-fit:cover;object-position:top center}
+.card-media.hero-img.contain>img:not(.mini-icon){object-fit:contain;object-position:center}
 .card-media .app-icon{width:104px;height:104px;border-radius:24px;box-shadow:0 14px 34px rgba(0,0,0,.5);
   background:rgba(255,255,255,.06)}
 .card-media .glyph{width:104px;height:104px;border-radius:24px;display:flex;align-items:center;justify-content:center;
@@ -128,7 +129,7 @@ main{max-width:1220px;margin:0 auto;padding:0 clamp(14px,4vw,40px) 56px}
 .gallery-thumbs button{border:2px solid rgba(255,255,255,.15);border-radius:13px;padding:0;overflow:hidden;
   width:104px;height:74px;background:#0e2236}
 .gallery-thumbs button.active{border-color:#d4af37}
-.gallery-thumbs img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.gallery-thumbs img{width:100%;height:100%;object-fit:contain;object-position:center}
 .section{margin-top:34px}
 .section h2{margin:0 0 14px;font-size:1.65rem;color:#f0d678;line-height:1.5}
 .section p{margin:0;color:#cfe0ec;font-size:1.16rem;line-height:2.05}

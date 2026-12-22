@@ -7,7 +7,7 @@ window.STATS_URL = "https://raw.githubusercontent.com/soufazri-wq/github-stats-f
 window.PROGRAMS = [
 {
   id:"mushaf-hifz", name:"المصحف الشريف + اختبار الحفظ", cat:"islamic", platforms:["android"],
-  version:"hifz22", size:"نحو 98 ميغابايت", status:"published", statsSlug:"mushaf-hifz", fallbackDownloads:30,
+  version:"hifz23", size:"نحو 98 ميغابايت", status:"published", statsSlug:"mushaf-hifz", fallbackDownloads:30,
   icon:"images/icon-mushaf.png", gallery:["images/hero-mushaf-hifz.jpg"],
   accent:"#0e7a5f",
   desc:"مصحف كامل بروايتي ورش وحفص مع اختبار حفظ يخفي الكلمات ويُظهرها عند نطقها صحيحة.",
@@ -21,7 +21,7 @@ window.PROGRAMS = [
 },
 {
   id:"prayer-times", name:"مواقيت الصلاة", cat:"islamic", platforms:["android"],
-  version:"1.29", size:"نحو 0.7 ميغابايت", status:"published", statsSlug:"prayer-times", fallbackDownloads:76,
+  version:"1.30", size:"نحو 0.7 ميغابايت", status:"published", statsSlug:"prayer-times", fallbackDownloads:76,
   icon:"images/icon-prayer.png", hero:"images/hero-prayer.jpg",
   gallery:["images/hero-prayer.jpg","images/shot-prayer-1.jpg","images/shot-prayer-2.jpg"], accent:"#14684e",
   desc:"مواقيت الصلاة في الجزائر برزنامة وزارة الشؤون الدينية، مع أذان وأذكار وقبلة وتنبيهات.",
@@ -46,7 +46,7 @@ window.PROGRAMS = [
 },
 {
   id:"certificates", name:"صانع الشهادات", cat:"education", platforms:["android","web"],
-  version:"2.3", size:"نحو 1.6 ميغابايت", status:"published", statsSlug:"certificate-maker", fallbackDownloads:0,
+  version:"2.4", size:"نحو 1.6 ميغابايت", status:"published", statsSlug:"certificate-maker", fallbackDownloads:0,
   icon:"images/icon-certificates.png", hero:"images/hero-certificates.jpg",
   gallery:["images/hero-certificates.jpg","images/shot-certificates.jpg"], accent:"#8a6d1f",
   desc:"صنع وطباعة شهادات التقدير والتفوّق والمشاركة بخلفيات مزخرفة، واحدة أو جماعية.",

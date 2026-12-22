@@ -21,7 +21,7 @@ window.PROGRAMS = [
 },
 {
   id:"prayer-times", name:"مواقيت الصلاة", cat:"islamic", platforms:["android"],
-  version:"1.30", size:"نحو 0.7 ميغابايت", status:"published", statsSlug:"prayer-times", fallbackDownloads:76,
+  version:"1.31", size:"نحو 0.7 ميغابايت", status:"published", statsSlug:"prayer-times", fallbackDownloads:76,
   icon:"images/icon-prayer.png", hero:"images/hero-prayer.jpg",
   gallery:["images/hero-prayer.jpg","images/shot-prayer-1.jpg","images/shot-prayer-2.jpg"], accent:"#14684e",
   desc:"مواقيت الصلاة في الجزائر برزنامة وزارة الشؤون الدينية، مع أذان وأذكار وقبلة وتنبيهات.",

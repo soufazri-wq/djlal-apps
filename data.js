@@ -8,7 +8,7 @@ window.PROGRAMS = [
 {
   id:"mushaf-hifz", name:"المصحف الشريف + اختبار الحفظ", cat:"islamic", platforms:["android"],
   version:"hifz24", size:"نحو 98 ميغابايت", status:"published", statsSlug:"mushaf-hifz", fallbackDownloads:30,
-  icon:"images/icon-mushaf.png", gallery:["images/hero-mushaf-hifz.jpg","images/shot-mushaf-1.jpg"],
+  icon:"images/icon-mushaf.png", hero:"images/shot-mushaf-1.jpg", fit:"contain", tall:true, gallery:["images/hero-mushaf-hifz.jpg","images/shot-mushaf-1.jpg"],
   accent:"#0e7a5f",
   desc:"مصحف كامل بروايتي ورش وحفص مع اختبار حفظ يخفي الكلمات ويُظهرها عند نطقها صحيحة.",
   long:"النسخة الموحّدة من مصحف جلال: تقرأ برواية ورش عن نافع أو حفص عن عاصم وتبقى في الصفحة نفسها عند التبديل بين الروايتين. وفي اختبار الحفظ تختفي كلمات الصفحة وتبقى أرقام الآيات، فتتلو بصوتك وتظهر كل كلمة تنطقها صحيحة في لحظتها، مع تنبيه عند الخطأ دون كشف الكلمة. يضم البرنامج أيضًا أدعية من القرآن والسنة وأذكار حصن المسلم وتلوين الأثمان والأرباع والحزب.",
@@ -22,7 +22,7 @@ window.PROGRAMS = [
 {
   id:"prayer-times", name:"مواقيت الصلاة", cat:"islamic", platforms:["android"],
   version:"1.31", size:"نحو 0.7 ميغابايت", status:"published", statsSlug:"prayer-times", fallbackDownloads:76,
-  icon:"images/icon-prayer.png", hero:"images/hero-prayer.jpg",
+  icon:"images/icon-prayer.png", hero:"images/shot-prayer-3.jpg", fit:"contain", tall:true,
   gallery:["images/hero-prayer.jpg","images/shot-prayer-3.jpg","images/shot-prayer-1.jpg","images/shot-prayer-2.jpg"], accent:"#14684e",
   desc:"مواقيت الصلاة في الجزائر برزنامة وزارة الشؤون الدينية، مع أذان وأذكار وقبلة وتنبيهات.",
   long:"برنامج عربي لمواقيت الصلاة في الجزائر: صفحة أولى ثابتة في شاشة واحدة تعرض مواقيت اليوم والمتبقي للصلاة القادمة بالثواني. يضم رزنامة وزارة الشؤون الدينية والأوقاف لعام 1448 لسبعين مدينة تُختار تلقائيًا بحسب مدينتك، وحسابًا فلكيًا، وصوت أذان لكل صلاة من ملفات هاتفك أو صوت إشعار أو صامت، وأذكار حصن المسلم، وبوصلة قبلة، وويدجتات وبطاقة شاشة قفل، وفحص تحديثات من GitHub.",

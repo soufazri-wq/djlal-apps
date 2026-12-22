@@ -66,6 +66,7 @@ function homeHTML() {
     <img class="hero-logo" src="icons/icon-512.png" alt="شعار عزري سفيان" width="132" height="132">
     <h1>موقع <span class="gold">عزري سفيان</span></h1>
     <p>خمسة برامج عربية مختارة: المصحف الشريف مع اختبار الحفظ، مواقيت الصلاة، صلاتي للأطفال، صانع الشهادات، وحروفنا العربية للأطفال — كلها في مكان واحد مع التفاصيل وروابط التحميل.</p>
+    <div class="hero-actions"><a class="btn telegram-btn" href="https://t.me/azrisoufyane" target="_blank" rel="noopener">✈ قناة تيليغرام — تابع الإصدارات الجديدة</a></div>
     <div class="hero-stats">
       <div class="stat"><b>${fmt(VISIBLE.length)}</b><span>برامج منشورة</span></div>
       <div class="stat"><b id="totalDownloads">${fmt(total)}</b><span>مرة تحميل من GitHub</span></div>

@@ -160,3 +160,9 @@ main{max-width:1220px;margin:0 auto;padding:0 clamp(14px,4vw,40px) 56px}
   .card-actions .btn{padding:10px 12px;font-size:1.02rem}
   .stat{min-width:calc(50% - 8px);padding:10px 12px}
 }
+
+.hero-actions{display:flex;justify-content:center;margin:18px 0 4px}
+.telegram-btn{flex:0 1 auto;padding:12px 28px;font-size:1.12rem;background:linear-gradient(180deg,#2aabee,#1d7fb8);color:#fff;border-color:#2aabee}
+.telegram-btn:hover{filter:brightness(1.08)}
+.footer-telegram{color:#7fd0f7;font-weight:700}
+.footer-telegram:hover{text-decoration:underline}

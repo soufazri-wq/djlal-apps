@@ -34,7 +34,7 @@ window.PROGRAMS = [
 },
 {
   id:"salati", name:"صلاتي — تعليم الوضوء والصلاة للأطفال", cat:"islamic", platforms:["android"],
-  version:"2.4", size:"نحو 3.1 ميغابايت", status:"published", statsSlug:"salati-kids", fallbackDownloads:13,
+  version:"2.5", size:"نحو 3.0 ميغابايت", status:"published", statsSlug:"salati-kids", fallbackDownloads:13,
   icon:"images/icon-salati.png", hero:"images/hero-salati.jpg", gallery:["images/hero-salati.jpg"], accent:"#b8860b",
   desc:"يعلّم الأطفال الوضوء والصلاة خطوة خطوة بالصور والصوت، مع قصار السور وشهادة نجاح.",
   long:"برنامج عربي لتعليم الأطفال الوضوء والصلاة: الوضوء في 8 خطوات بعدّاد تكرار، والصلاة من التكبير إلى التسليم مع أذكار كل وضعية، وقصار السور (الفاتحة والكوثر والعصر والإخلاص والفلق والناس) آية آية برواية ورش وبصوت الشيخ ياسين الجزائري مضمّنًا فيعمل دون إنترنت. وفيه أذكار بعد الصلاة بعدّاد، ونجوم وشهادة باسم الطفل داخل إطار ذهبي يمكن مشاركة صورتها. الوجوه مطموسة في كل الصور، ودون إعلانات.",

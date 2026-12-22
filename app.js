@@ -16,7 +16,7 @@ function mediaHTML(p, detail) {
   const grad = `background:linear-gradient(150deg,${p.accent}55,${p.accent}18 55%,rgba(255,255,255,.03))`;
   if (!detail && p.hero) {
     return `<div class="card-media hero-img${p.fit === "contain" ? " contain" : ""}" style="${grad}"><img src="${esc(p.hero)}" alt="${esc(p.name)}" loading="lazy">
-      ${p.icon ? `<img class="mini-icon" src="${esc(p.icon)}" alt="">` : ""}
+      ${p.icon && p.fit !== "contain" ? `<img class="mini-icon" src="${esc(p.icon)}" alt="">` : ""}
       <div class="badge-row"><span class="badge">${esc(catName(p.cat))}</span></div></div>`;
   }
   const inner = p.icon

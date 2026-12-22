@@ -7,7 +7,7 @@ window.STATS_URL = "https://raw.githubusercontent.com/soufazri-wq/github-stats-f
 window.PROGRAMS = [
 {
   id:"mushaf-hifz", name:"المصحف الشريف + اختبار الحفظ", cat:"islamic", platforms:["android"],
-  version:"hifz23", size:"نحو 98 ميغابايت", status:"published", statsSlug:"mushaf-hifz", fallbackDownloads:30,
+  version:"hifz24", size:"نحو 98 ميغابايت", status:"published", statsSlug:"mushaf-hifz", fallbackDownloads:30,
   icon:"images/icon-mushaf.png", gallery:["images/hero-mushaf-hifz.jpg"],
   accent:"#0e7a5f",
   desc:"مصحف كامل بروايتي ورش وحفص مع اختبار حفظ يخفي الكلمات ويُظهرها عند نطقها صحيحة.",

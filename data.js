@@ -46,7 +46,7 @@ window.PROGRAMS = [
 },
 {
   id:"certificates", name:"صانع الشهادات", cat:"education", platforms:["android","web"],
-  version:"2.4", size:"نحو 1.6 ميغابايت", status:"published", statsSlug:"certificate-maker", fallbackDownloads:0,
+  version:"2.5", size:"نحو 1.6 ميغابايت", status:"published", statsSlug:"certificate-maker", fallbackDownloads:0,
   icon:"images/icon-certificates.png", hero:"images/hero-certificates.jpg",
   gallery:["images/hero-certificates.jpg","images/shot-certificates.jpg"], accent:"#8a6d1f",
   desc:"صنع وطباعة شهادات التقدير والتفوّق والمشاركة بخلفيات مزخرفة، واحدة أو جماعية.",

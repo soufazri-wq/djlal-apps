@@ -7,6 +7,7 @@ window.STATS_URL = "https://raw.githubusercontent.com/soufazri-wq/github-stats-f
 window.PROGRAMS = [
 {
   id:"mushaf-hifz", name:"المصحف الشريف + اختبار الحفظ", cat:"islamic", platforms:["android"],
+  added:"2026-12-21", updated:"2026-12-24",
   version:"1.2.0", size:"نحو 5.4 ميغابايت", status:"published", statsSlug:"mushaf-hifz", fallbackDownloads:30,
   icon:"images/icon-mushaf.png", hero:"images/shot-mushaf-1.jpg", fit:"contain", tall:true, gallery:["images/hero-mushaf-hifz.jpg","images/shot-mushaf-1.jpg"],
   accent:"#0e7a5f",
@@ -21,6 +22,7 @@ window.PROGRAMS = [
 },
 {
   id:"prayer-times", name:"مواقيت الصلاة", cat:"islamic", platforms:["android"],
+  added:"2026-12-21", updated:"2026-12-26",
   version:"1.34", size:"نحو 0.9 ميغابايت", status:"published", statsSlug:"prayer-times", fallbackDownloads:76,
   icon:"images/icon-prayer.png", hero:"images/shot-prayer-3.jpg", fit:"contain", tall:true,
   gallery:["images/hero-prayer.jpg","images/shot-prayer-3.jpg","images/shot-prayer-1.jpg","images/shot-prayer-2.jpg"], accent:"#14684e",
@@ -34,6 +36,7 @@ window.PROGRAMS = [
 },
 {
   id:"salati", name:"صلاتي — تعليم الوضوء والصلاة للأطفال", cat:"islamic", platforms:["android"],
+  added:"2026-12-21", updated:"2026-12-24",
   version:"2.6", size:"نحو 3.0 ميغابايت", status:"published", statsSlug:"salati-kids", fallbackDownloads:13,
   icon:"images/icon-salati.png", hero:"images/hero-salati.jpg", gallery:["images/hero-salati.jpg"], accent:"#b8860b",
   desc:"يعلّم الأطفال الوضوء والصلاة خطوة خطوة بالصور والصوت، مع قصار السور وشهادة نجاح.",
@@ -46,6 +49,7 @@ window.PROGRAMS = [
 },
 {
   id:"certificates", name:"صانع الشهادات", cat:"education", platforms:["android","web"],
+  added:"2026-12-21", updated:"2026-12-24",
   version:"2.5", size:"نحو 1.6 ميغابايت", status:"published", statsSlug:"certificate-maker", fallbackDownloads:0,
   icon:"images/icon-certificates.png", hero:"images/hero-certificates.jpg", fit:"contain",
   gallery:["images/hero-certificates.jpg","images/shot-certificates.jpg"], accent:"#8a6d1f",
@@ -59,6 +63,7 @@ window.PROGRAMS = [
 },
 {
   id:"hurufuna", name:"حروفنا العربية للأطفال", cat:"education", platforms:["web"],
+  added:"2026-12-21", updated:"2026-12-21",
   version:"", size:"", status:"web", icon:"images/icon-hurufuna.png", hero:"images/hero-hurufuna.jpg",
   gallery:["images/hero-hurufuna.jpg"], accent:"#c05621",
   desc:"فيديوهات عربية لتعليم الأطفال الحروف والحركات والكلمات البسيطة بصوت عربي دون موسيقى.",
@@ -70,6 +75,7 @@ window.PROGRAMS = [
 },
 {
   id:"mosque-tv", name:"مواقيت المسجد — شاشات تلفزيون المساجد", cat:"islamic", platforms:["tv"],
+  added:"2026-12-22", updated:"2026-12-24",
   version:"3.18", size:"نحو 0.6 ميغابايت", status:"published", statsSlug:"mosque-prayer-times-tv",
   icon:"images/icon-mosque-tv.png", hero:"images/hero-mosque-tv.jpg", fit:"contain", gallery:["images/hero-mosque-tv.jpg"], accent:"#1a7a4a",
   desc:"لشاشات تلفزيون المساجد أندرويد TV: مواقيت وإقامة وشاشات أذان وأذكار، برزنامة وزارة الشؤون الدينية 1448 لسبعين مدينة.",
@@ -79,6 +85,21 @@ window.PROGRAMS = [
   requirements:"شاشة أندرويد TV أو علبة TV Box بأندرويد 5.1 فأحدث، ويُتحكم فيه بالريموت — يعمل دون إنترنت بعد الإعداد، والإنترنت لفحص التحديثات وتحديث الرزنامة فقط.",
   download:"https://github.com/soufazri-wq/mosque-prayer-times-tv/releases/latest/download/Mosque-Prayer-Times-TV.apk",
   repo:"https://github.com/soufazri-wq/mosque-prayer-times-tv"
+},
+{
+  id:"maktabati-islamiya", name:"مكتبتي الإسلامية", cat:"islamic", platforms:["android"],
+  added:"2026-12-26", updated:"2026-12-26",
+  version:"1.11", size:"نحو 1.0 ميغابايت", status:"published", statsSlug:"maktabati-islamiya", fallbackDownloads:0,
+  icon:"images/icon-maktabati.png", hero:"images/hero-maktabati.jpg", fit:"contain", tall:true,
+  gallery:["images/hero-maktabati.jpg","images/shot-maktabati-1.jpg","images/shot-maktabati-2.jpg","images/shot-maktabati-3.jpg"],
+  accent:"#0b5c45",
+  desc:"متون طالب العلم مشكولة تشكيلًا كاملًا دون إنترنت: الأربعون النووية والأصول الثلاثة وكتاب التوحيد وغيرها، مع صوت الأربعين وبطاقة صورة للنشر.",
+  long:"مكتبة عربية لقراءة متون طالب العلم مشكولة تشكيلًا كاملًا دون إنترنت ودون إعلانات. المفعّل الآن سبعة كتب: الأربعون النووية، والأصول الثلاثة وأدلتها، وكتاب التوحيد، والقواعد الأربع، ونواقض الإسلام، وتحفة الأطفال والغلمان، وشروط الصلاة وأركانها وواجباتها، وبقية متون طالب العلم بمستوياتها جميعًا تأتي في مراحل تالية. لكل كتاب لونه الثابت كغلافه، وقراءة متمركزة بخط Scheherazade New وتكبير خط ووضع ليلي وبحث يتجاهل التشكيل وعلامة تكمل من حيث توقفت. وفيه صوت قراءة الأربعين النووية من موقع الشيخ عبد المحسن القاسم الرسمي، وزر بطاقة صورة يرسم الحديث بخط البرنامج وتشكيله داخل إطار مزخرف أو بلون الكتاب لنشره في فيسبوك.",
+  features:["سبعة كتب مشكولة تشكيلًا كاملًا: الأربعون والأصول الثلاثة والتوحيد والقواعد الأربع ونواقض الإسلام وتحفة الأطفال وشروط الصلاة","لكل كتاب لونه الثابت يميّزه من النظرة الأولى","قراءة متمركزة بخط Scheherazade New وتكبير خط ووضع ليلي","بحث يتجاهل التشكيل وعلامة إكمال وشريط تقدّم لكل كتاب","مفضلة للأحاديث ونسخ ومشاركة بالنص المشكول","بطاقة صورة بخط البرنامج وتشكيله داخل إطار مزخرف أو بلون الكتاب لنشرها في فيسبوك، والطويل بطاقات مرقمة بخط كبير","صوت الأربعين النووية بقراءة عبد الحميد القريو من موقع الشيخ القاسم الرسمي: استماع مباشر أو تنزيل دون إنترنت","يعمل دون إنترنت ودون إعلانات، والإنترنت لصوت الأربعين وحده"],
+  usage:["حمّل البرنامج وثبّته على هاتف أندرويد","اختر الكتاب من المكتبة واقرأ، وسيحفظ موضعك لتكمل من حيث توقفت","من صفحة الحديث جرّب زر الاستماع وبطاقة الصورة لنشر الحديث بخطه وتشكيله"],
+  requirements:"أندرويد 5 فأحدث — القراءة دون إنترنت، والإنترنت لتشغيل صوت الأربعين أو تنزيله من مصدره الرسمي فقط.",
+  download:"https://github.com/soufazri-wq/maktabati-islamiya/releases/latest/download/Maktabati-Islamiya.apk",
+  repo:"https://github.com/soufazri-wq/maktabati-islamiya"
 }
 ];
 window.CATEGORIES = [

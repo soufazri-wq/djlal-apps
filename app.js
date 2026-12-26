@@ -12,18 +12,86 @@ const downloadsOf = (p) =>
   p.statsSlug && state.downloads[p.statsSlug] != null ? state.downloads[p.statsSlug]
   : (p.fallbackDownloads != null ? p.fallbackDownloads : null);
 
+
+// شارة الجديد البرتقالية: الجديد أو المحدّث منذ آخر زيارة، بلا حسابات وبلا خادم.
+// لكل برنامج في data.js تاريخا added وupdated؛ عند تحديث برنامج غيّر version
+// وupdated معًا فتظهر الشارة تلقائيًا، وفتح تفاصيله يعلّمه مقروءًا.
+const SEEN_KEY = "djlal-apps-seen-v1";
+const stampOf = (p) => (p.version || "") + "|" + (p.updated || p.added || "");
+let seen = (() => {
+  try {
+    const raw = localStorage.getItem(SEEN_KEY);
+    if (raw) return JSON.parse(raw) || {};
+  } catch (e) { /* متصفح بلا حفظ: تُعامل كل زيارة كأولى */ }
+  // أول زيارة: لا يُغرق الزائر بعدد كل البرامج؛ يُعلَّم الكل مقروءًا إلا
+  // أحدث إضافة للموقع (مكتبتي الإسلامية الآن) فتظهر له شارة بعدد واحد.
+  const latest = VISIBLE.reduce((m, p) => ((p.added || "") > m ? p.added : m), "");
+  const seed = {};
+  VISIBLE.forEach((p) => { if (p.added !== latest) seed[p.id] = stampOf(p); });
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify(seed)); } catch (e) {}
+  return seed;
+})();
+function saveSeen() { try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) {} }
+function unreadKind(p) {
+  if (seen[p.id] === undefined) return "جديد";
+  if (seen[p.id] !== stampOf(p)) return "محدّث";
+  return null;
+}
+const unreadCount = () => VISIBLE.filter((p) => unreadKind(p)).length;
+function markSeen(p) {
+  if (seen[p.id] === stampOf(p)) return;
+  seen[p.id] = stampOf(p); saveSeen(); updateBadge();
+}
+function markAllSeen() {
+  VISIBLE.forEach((p) => { seen[p.id] = stampOf(p); });
+  saveSeen(); updateBadge();
+}
+const faviconLink = document.querySelector('link[rel="icon"]');
+const faviconOrig = faviconLink ? faviconLink.getAttribute("href") : null;
+let faviconImg = null;
+function updateFavicon(n) {
+  if (!faviconLink) return;
+  if (!n) { faviconLink.href = faviconOrig; return; }
+  const draw = () => {
+    const c = document.createElement("canvas"); c.width = c.height = 192;
+    const x = c.getContext("2d");
+    x.drawImage(faviconImg, 0, 0, 192, 192);
+    x.beginPath(); x.arc(146, 46, 42, 0, Math.PI * 2);
+    x.fillStyle = "#f97316"; x.fill();
+    x.lineWidth = 7; x.strokeStyle = "#081320"; x.stroke();
+    x.fillStyle = "#fff"; x.font = "bold 52px sans-serif";
+    x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillText(String(n), 146, 50);
+    faviconLink.href = c.toDataURL("image/png");
+  };
+  if (faviconImg && faviconImg.complete) draw();
+  else { faviconImg = new Image(); faviconImg.onload = draw; faviconImg.src = faviconOrig; }
+}
+function updateBadge() {
+  const n = unreadCount();
+  const b = document.getElementById("unreadBadge");
+  if (b) {
+    b.hidden = !n;
+    b.textContent = n ? String(n) : "";
+    b.title = n ? n + " جديد أو محدّث لم تره بعد" : "";
+  }
+  document.title = document.title.replace(/^\(\d+\) /, "");
+  if (n) document.title = "(" + n + ") " + document.title;
+  updateFavicon(n);
+}
+
 function mediaHTML(p, detail) {
   const grad = `background:linear-gradient(150deg,${p.accent}55,${p.accent}18 55%,rgba(255,255,255,.03))`;
   if (!detail && p.hero) {
     return `<div class="card-media hero-img${p.fit === "contain" ? " contain" : ""}${p.tall ? " tall" : ""}" style="${grad}"><img src="${esc(p.hero)}" alt="${esc(p.name)}" loading="lazy">
       ${p.icon && p.fit !== "contain" ? `<img class="mini-icon" src="${esc(p.icon)}" alt="">` : ""}
-      <div class="badge-row"><span class="badge">${esc(catName(p.cat))}</span></div></div>`;
+      <div class="badge-row"><span class="badge">${esc(catName(p.cat))}</span>${unreadKind(p) ? `<span class="badge new">${unreadKind(p)}</span>` : ""}</div></div>`;
   }
   const inner = p.icon
     ? `<img class="app-icon" src="${esc(p.icon)}" alt="أيقونة ${esc(p.name)}" loading="lazy">`
     : `<div class="glyph" style="background:${esc(p.accent)}">${esc(p.glyph || p.name.slice(0, 4))}</div>`;
   return `<div class="card-media" style="${grad}">${inner}
-    <div class="badge-row"><span class="badge">${esc(catName(p.cat))}</span>
+    <div class="badge-row"><span class="badge">${esc(catName(p.cat))}</span>${unreadKind(p) ? `<span class="badge new">${unreadKind(p)}</span>` : ""}
     ${p.badge ? `<span class="badge plain">رواية ${esc(p.badge)}</span>` : ""}</div></div>`;
 }
 
@@ -65,7 +133,7 @@ function homeHTML() {
   <section class="hero">
     <img class="hero-logo" src="icons/icon-512.png" alt="شعار عزري سفيان" width="132" height="132">
     <h1>موقع <span class="gold">عزري سفيان</span></h1>
-    <p>ستة برامج عربية مختارة: المصحف الشريف مع اختبار الحفظ، مواقيت الصلاة، صلاتي للأطفال، صانع الشهادات، حروفنا العربية للأطفال، ومواقيت المسجد لشاشات التلفزيون — كلها في مكان واحد مع التفاصيل وروابط التحميل.</p>
+    <p>سبعة برامج عربية مختارة: المصحف الشريف مع اختبار الحفظ، مواقيت الصلاة، صلاتي للأطفال، صانع الشهادات، حروفنا العربية للأطفال، مواقيت المسجد لشاشات التلفزيون، ومكتبتي الإسلامية — كلها في مكان واحد مع التفاصيل وروابط التحميل.</p>
     <div class="hero-actions"><a class="btn telegram-btn" href="https://t.me/azrisoufyane" target="_blank" rel="noopener">✈ قناة تيليغرام — تابع الإصدارات الجديدة</a></div>
     <div class="hero-stats">
       <div class="stat"><b>${fmt(VISIBLE.length)}</b><span>برامج منشورة</span></div>
@@ -85,6 +153,7 @@ function homeHTML() {
   </section>
   <div class="sort-row">
     <span class="count" id="resultCount"></span>
+    ${unreadCount() ? `<button type="button" class="mark-all" id="markAllBtn">تعليم الكل كمقروء</button>` : ""}
     <label>الترتيب:
       <select id="sortSelect">
         <option value="featured"${state.sort === "featured" ? " selected" : ""}>المميزة أولًا</option>
@@ -121,6 +190,8 @@ function renderHome() {
     renderGrid();
   });
   $("#sortSelect").addEventListener("change", (e) => { state.sort = e.target.value; renderGrid(); });
+  const markAll = $("#markAllBtn");
+  if (markAll) markAll.addEventListener("click", () => { markAllSeen(); renderHome(); updateBadge(); });
 }
 
 function detailHTML(p) {
@@ -180,6 +251,7 @@ function toast(msg) {
 
 function renderDetail(p) {
   document.title = `${p.name} — موقع عزري سفيان`;
+  markSeen(p);
   app.innerHTML = detailHTML(p);
   window.scrollTo({ top: 0 });
   $("#backBtn").addEventListener("click", () => {
@@ -207,10 +279,11 @@ function route() {
   const m = location.hash.match(/^#\/app\/([\w-]+)/);
   if (m) {
     const p = VISIBLE.find((x) => x.id === m[1]);
-    if (p) { renderDetail(p); return; }
+    if (p) { renderDetail(p); updateBadge(); return; }
   }
   const keepY = window.scrollY;
   renderHome();
+  updateBadge();
   if (location.hash === "#/" || location.hash === "") window.scrollTo({ top: 0 });
   else window.scrollTo({ top: keepY });
 }

@@ -104,7 +104,7 @@ window.PROGRAMS = [
 {
   id:"wallpapers", name:"خلفياتي", cat:"tools", platforms:["android"],
   added:"2026-12-27", updated:"2026-12-28",
-  version:"1.4", size:"نحو 18.5 ميغابايت", status:"published", statsSlug:"wallpapers", fallbackDownloads:0,
+  version:"1.5", size:"نحو 18.5 ميغابايت", status:"published", statsSlug:"wallpapers", fallbackDownloads:0,
   icon:"images/icon-wallpapers.png", hero:"images/hero-wallpapers.jpg", fit:"contain", tall:true,
   gallery:["images/hero-wallpapers.jpg","images/shot-wallpapers-1.jpg","images/shot-wallpapers-2.jpg"],
   accent:"#0b7a8c",

@@ -118,7 +118,7 @@ window.PROGRAMS = [
 },{
   id:"arabic-levels", name:"تعلّم العربية بالمستويات", cat:"education", platforms:["android"],
   added:"2026-12-29", updated:"2026-12-29",
-  version:"1.4", size:"نحو 617 كيلوبايت", status:"published", statsSlug:"arabic-levels", fallbackDownloads:0,
+  version:"1.5", size:"نحو 617 كيلوبايت", status:"published", statsSlug:"arabic-levels", fallbackDownloads:0,
   icon:"images/icon-arabic-levels.png", hero:"images/hero-arabic-levels.jpg", fit:"contain", tall:true,
   gallery:["images/hero-arabic-levels.jpg","images/shot-arabic-levels-1.jpg","images/shot-arabic-levels-2.jpg"],
   accent:"#0e6b5c",

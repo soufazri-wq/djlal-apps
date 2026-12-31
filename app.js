@@ -112,7 +112,7 @@ function cardHTML(p) {
   return `<article class="card">${mediaHTML(p)}
     <div class="card-body"><h2>${esc(p.name)}</h2><p class="desc">${esc(p.desc)}</p>
     <div class="meta">${meta}</div>
-    <div class="card-actions"><a class="btn ghost" href="#/app/${esc(p.id)}">التفاصيل</a>${actionHTML(p)}</div>
+    <div class="card-actions">${p.readWeb ? `<a class="btn primary read-web" href="${esc(p.readWeb)}" target="_blank" rel="noopener">📖 القراءة المباشرة من الويب</a>` : ""}<a class="btn ghost" href="#/app/${esc(p.id)}">التفاصيل</a>${actionHTML(p)}</div>
     </div></article>`;
 }
 
@@ -133,7 +133,7 @@ function homeHTML() {
   <section class="hero">
     <img class="hero-logo" src="icons/icon-512.png" alt="شعار عزري سفيان" width="132" height="132">
     <h1>موقع <span class="gold">عزري سفيان</span></h1>
-    <p>عشرة برامج عربية مختارة: المصحف الشريف مع اختبار الحفظ، مواقيت الصلاة، صلاتي للأطفال، صانع الشهادات، حروفنا العربية للأطفال، مواقيت المسجد لشاشات التلفزيون، مكتبتي الإسلامية، وخلفياتي، وتعلّم العربية بالمستويات، وحاسبة الدوال — كلها في مكان واحد مع التفاصيل وروابط التحميل.</p>
+    <p>أحد عشر برنامجًا عربيًا مختارًا: المصحف الشريف مع اختبار الحفظ وقراءته المباشرة من الويب، مواقيت الصلاة، صلاتي للأطفال، صانع الشهادات، حروفنا العربية للأطفال، مواقيت المسجد لشاشات التلفزيون، مكتبتي الإسلامية، وخلفياتي، وتعلّم العربية بالمستويات، وحاسبة الدوال، وتعبئة الصك البريدي — كلها في مكان واحد مع التفاصيل وروابط التحميل.</p>
     <div class="hero-actions"><a class="btn telegram-btn" href="https://t.me/azrisoufyane" target="_blank" rel="noopener">✈ قناة تيليغرام — تابع الإصدارات الجديدة</a></div>
     <div class="hero-stats">
       <div class="stat"><b>${fmt(VISIBLE.length)}</b><span>برامج منشورة</span></div>
@@ -210,8 +210,9 @@ function detailHTML(p) {
         `<button type="button" class="${i === 0 ? "active" : ""}" data-src="${esc(g)}"><img src="${esc(g)}" alt=""></button>`).join("")}</div>` : ""}
     </div>` : "";
   const actions = [
+    p.readWeb ? `<a class="btn primary" href="${esc(p.readWeb)}" target="_blank" rel="noopener">📖 القراءة المباشرة من الويب</a>` : "",
     p.download ? `<a class="btn gold" href="${esc(p.download)}">⬇ تحميل البرنامج</a>` : "",
-    p.site ? `<a class="btn primary" href="${esc(p.site)}" target="_blank" rel="noopener">${esc(p.siteLabel || "فتح الموقع")}</a>` : "",
+    p.site ? `<a class="btn ${p.readWeb ? "ghost" : "primary"}" href="${esc(p.site)}" target="_blank" rel="noopener">${esc(p.siteLabel || "فتح الموقع")}</a>` : "",
     p.repo ? `<a class="btn ghost" href="${esc(p.repo)}" target="_blank" rel="noopener">صفحة البرنامج على GitHub</a>` : "",
     `<button type="button" class="btn ghost" id="shareBtn">مشاركة</button>`
   ].join("");

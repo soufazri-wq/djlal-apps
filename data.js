@@ -17,7 +17,7 @@ window.PROGRAMS = [
   usage:["للقراءة فورًا دون تنزيل اضغط زر «القراءة المباشرة من الويب»","حمّل البرنامج الخفيف وثبّته على هاتف أندرويد","افتحه وحمّل نسخة ورش أو حفص (والتفسير إن أردته) مرة واحدة","للحفظ: افتح اختبار الحفظ من القائمة واتلُ الصفحة بصوتك"],
   requirements:"أندرويد — اختبار الحفظ الصوتي يحتاج إنترنت وخدمة التعرف الصوتي من جوجل، ويحكم على الكلمات لا على أحكام التجويد.",
   download:"https://github.com/soufazri-wq/mushaf-hifz/releases/latest/download/Mushaf-Warsh-Hifz.apk",
-  readWeb:"https://soufazri-wq.github.io/mushaf-read/",
+  readWeb:"https://soufazri-wq.github.io/mushaf-read/?v=3",
   site:"https://soufazri-wq.github.io/mushaf-hifz-site/", siteLabel:"موقع البرنامج",
   repo:"https://github.com/soufazri-wq/mushaf-hifz"
 },

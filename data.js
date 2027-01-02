@@ -8,7 +8,7 @@ window.PROGRAMS = [
 {
   id:"mushaf-hifz", name:"المصحف الشريف + اختبار الحفظ", cat:"islamic", platforms:["android","web"],
   added:"2026-12-21", updated:"2027-01-02",
-  version:"1.2.3", size:"نحو 5.4 ميغابايت", status:"published", statsSlug:"mushaf-hifz", fallbackDownloads:30,
+  version:"1.2.4", size:"نحو 5.4 ميغابايت", status:"published", statsSlug:"mushaf-hifz", fallbackDownloads:30,
   icon:"images/icon-mushaf.png", hero:"images/shot-mushaf-1.jpg", fit:"contain", tall:true, gallery:["images/hero-mushaf-hifz.jpg","images/shot-mushaf-1.jpg"],
   accent:"#0e7a5f",
   desc:"مصحف خفيف بروايتي ورش وحفص: حمّل النسخة التي تريدها مرة واحدة، مع اختبار حفظ يخفي الكلمات ويُظهرها عند نطقها صحيحة.",
@@ -17,7 +17,7 @@ window.PROGRAMS = [
   usage:["للقراءة فورًا دون تنزيل اضغط زر «القراءة المباشرة من الويب»","حمّل البرنامج الخفيف وثبّته على هاتف أندرويد","افتحه وحمّل نسخة ورش أو حفص (والتفسير إن أردته) مرة واحدة","للحفظ: افتح اختبار الحفظ من القائمة واتلُ الصفحة بصوتك"],
   requirements:"أندرويد — اختبار الحفظ الصوتي يحتاج إنترنت وخدمة التعرف الصوتي من جوجل، ويحكم على الكلمات لا على أحكام التجويد.",
   download:"https://github.com/soufazri-wq/mushaf-hifz/releases/latest/download/Mushaf-Warsh-Hifz.apk",
-  readWeb:"https://soufazri-wq.github.io/mushaf-read/?v=4",
+  readWeb:"https://soufazri-wq.github.io/mushaf-read/?v=5",
   site:"https://soufazri-wq.github.io/mushaf-hifz-site/", siteLabel:"موقع البرنامج",
   repo:"https://github.com/soufazri-wq/mushaf-hifz"
 },
